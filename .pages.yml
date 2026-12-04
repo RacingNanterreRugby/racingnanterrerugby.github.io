@@ -252,3 +252,16 @@ content:
           - { name: actualites, label: Actualités, type: image }
           - { name: defaut, label: Par défaut, type: image }
       - { name: donneesExemple, label: "Afficher le bandeau « résultats d'exemple » (décocher quand les vrais matchs sont saisis)", type: boolean }
+
+  # ------------------------------------------------------------------ PARTENAIRES
+  - name: partenaires
+    label: Partenaires
+    type: file
+    path: content/partenaires.json
+    format: json
+    list: true
+    fields:
+      - { name: nom, label: Nom, type: string, required: true }
+      - { name: logo, label: "Logo (de préférence sur fond blanc ou transparent)", type: image }
+      - { name: texte, label: Petit texte de présentation, type: text }
+      - { name: lien, label: "Site internet (facultatif)", type: string }

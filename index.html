@@ -364,6 +364,30 @@ table.classement{width:100%;border-collapse:collapse;font-variant-numeric:tabula
 .rayon h3{font-size:1.35rem;margin-top:.8rem}
 .rayon:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
+/* ---------- Boutique ---------- */
+.vers-boutique{display:flex;justify-content:space-between;align-items:center;gap:1.5rem 3rem;flex-wrap:wrap;border:1px solid var(--trait);border-left:6px solid var(--or);border-radius:var(--r-bloc);padding:clamp(1.5rem,4vw,2.5rem)}
+.vers-boutique p{margin-top:.5rem}
+
+/* ---------- Partenaires ---------- */
+.partenaires{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem 3rem}
+@media (max-width:760px){.partenaires{grid-template-columns:1fr}}
+.partenaire{display:grid;grid-template-columns:160px 1fr;gap:1.5rem;align-items:start}
+@media (max-width:480px){.partenaire{grid-template-columns:1fr}}
+.partenaire h2{font-size:1.7rem;margin-bottom:.5rem}
+.partenaire p{margin-bottom:.8rem}
+.logo-p{aspect-ratio:4/3;background:#fff;border:1px solid var(--trait);border-radius:var(--r-photo);display:grid;place-items:center;padding:1rem}
+.logo-p img{max-height:100%;max-width:100%;object-fit:contain}
+.nom-logo{font-family:var(--affiche);font-weight:800;font-size:1.3rem;line-height:1.05;text-align:center;color:var(--marine)}
+.bande-partenaires{background:var(--brume);border-top:1px solid var(--trait);padding:2rem 0}
+.bande-partenaires .wrap{display:flex;align-items:center;gap:1.5rem 2.5rem;flex-wrap:wrap}
+.bande-partenaires h2{font-size:1.5rem;white-space:nowrap}
+.bande-partenaires h2 a{text-decoration:none}
+.logos-p{display:flex;flex-wrap:wrap;gap:1rem;flex:1}
+.logos-p a{flex:1 1 150px;max-width:220px;height:84px;background:#fff;border:1px solid var(--trait);border-radius:var(--r-photo);display:grid;place-items:center;padding:.7rem 1rem;text-decoration:none;transition:border-color .15s}
+.logos-p a:hover{border-color:var(--marine)}
+.logos-p img{max-height:60px;max-width:100%;object-fit:contain}
+.logos-p .nom-logo{font-size:1.05rem}
+
 /* ---------- Formulaire ---------- */
 .formulaire{display:grid;gap:1.1rem}
 .deux-champs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
@@ -407,6 +431,8 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <main id="app" tabindex="-1"></main>
 
+<section class="bande-partenaires" id="bande-partenaires" aria-label="Nos partenaires"></section>
+
 <footer>
   <div class="wrap">
     <div class="pied" id="pied"></div>
@@ -429,17 +455,17 @@ footer a:hover{color:#fff;text-decoration:underline}
    ========================================================================== */
 let CLUB = {};
 async function chargerContenus(){
-  const fichiers = ['club','actus','categories','competitions','albums','boutique','comite'];
+  const fichiers = ['club','actus','categories','competitions','albums','boutique','comite','partenaires'];
   const lus = await Promise.all(fichiers.map(f => fetch('content/'+f+'.json', {cache:'no-cache'})
     .then(r => { if(!r.ok) throw new Error(f); return r.json(); })));
-  const [club, actusSite, categories, competitions, albums, boutique, comite] = lus;
+  const [club, actusSite, categories, competitions, albums, boutique, comite, partenaires] = lus;
   // Actus publiées depuis l'espace « Rédaction » (dépôt séparé, servi sous /actus/)
   const actusRedac = await fetch('actus/actus.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []);
   const actus = [...(actusRedac||[]), ...(actusSite||[])];
   CLUB = { ...club, actus: actus||[], categories: categories||[], competitions: competitions||[],
            albums: albums||[], produits: boutique||[], bureau: (comite||{}).bureau||[], commissions: (comite||{}).commissions||[],
            reseaux: club.reseaux||{}, photosPages: club.photosPages||{}, photosAccueil: club.photosAccueil||[],
-           presentation: club.presentation||[], valeurs: club.valeurs||[] };
+           presentation: club.presentation||[], valeurs: club.valeurs||[], partenaires: partenaires||[] };
 }
 
 /* ======================== Moteur du site ======================== */
@@ -681,14 +707,26 @@ photos(){
 },
 
 boutique(){
-  return bandeau('Boutique du club', 'Maillots, sweats et accessoires officiels, sur la boutique en ligne de notre équipementier Macron.', filAccueil('Boutique'), CLUB.photosPages.boutique) +
+  return bandeau('Boutique du club', 'Maillots, sweats et accessoires aux couleurs du club, sur la boutique en ligne de notre équipementier Macron.', filAccueil('Boutique'), CLUB.photosPages.boutique) +
   `<section class="section"><div class="wrap">
-    <div class="tete"><h2>Au rayon</h2><a class="btn btn-marine" href="${esc(CLUB.boutiqueUrl)}" target="_blank" rel="noopener">Ouvrir la boutique Macron ${ico('externe')}</a></div>
-    <div class="rayons">
-      ${CLUB.produits.map(p=>`<a class="rayon" href="${esc(CLUB.boutiqueUrl)}" target="_blank" rel="noopener">
-        <div class="visuel">${PICTOS[p.forme] || PICTOS.maillot}</div>
-        <h3>${esc(p.nom)}</h3>${p.prix?`<p class="secondaire">${esc(p.prix)}</p>`:''}
-      </a>`).join('')}
+    <div class="vers-boutique">
+      <div><h2>La boutique officielle</h2><p class="secondaire">Commandez en ligne les tenues et accessoires du club.</p></div>
+      <a class="btn btn-or" href="${esc(CLUB.boutiqueUrl)}" target="_blank" rel="noopener">Aller sur la boutique ${ico('externe')}</a>
+    </div>
+  </div></section>`;
+},
+
+partenaires(){
+  return bandeau('Nos partenaires', 'Ils soutiennent le Racing Nanterre Rugby et font vivre le rugby à Nanterre. Merci à eux !', filAccueil('Partenaires'), CLUB.photosPages.partenaires) +
+  `<section class="section"><div class="wrap">
+    <div class="partenaires">${CLUB.partenaires.map(p=>`<article class="partenaire">
+      <div class="logo-p">${logoPartenaire(p)}</div>
+      <div><h2>${esc(p.nom)}</h2><p class="secondaire">${esc(p.texte)}</p>
+      ${p.lien ? `<a class="lien" href="${esc(p.lien)}" target="_blank" rel="noopener">Visiter le site</a>` : ''}</div>
+    </article>`).join('')}</div>
+    <div class="rejoindre" style="margin-top:4rem"><div class="fond" style="background-image:url('photos/match-coup-envoi.jpg')"></div>
+      <div><h2>Devenez partenaire</h2><p>Entreprise, commerce, collectivité : associez votre nom au club et soutenez le rugby à Nanterre.</p></div>
+      <div class="actions"><a class="btn btn-or" href="#contact" data-objet="Partenariat">Nous contacter</a></div>
     </div>
   </div></section>`;
 },
@@ -778,6 +816,8 @@ introuvable(){
 }
 };
 
+const logoPartenaire = p => p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.nom)}" loading="lazy">` : `<span class="nom-logo">${esc(p.nom)}</span>`;
+
 /* Dessins de la boutique */
 const PICTOS = {
   maillot:`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 14l-26 14 10 22 12-6v62h52V44l12 6 10-22-26-14c-2 8-10 13-22 13S40 22 38 14z" fill="#E8EEF8" stroke="#10264A" stroke-width="3" stroke-linejoin="round"/><path d="M38 14l-26 14 10 22 12-6z" fill="#1D6B42"/><path d="M82 14l26 14-10 22-12-6z" fill="#1D6B42"/><path d="M17 38l5 12 12-6v-8zM103 38l-5 12-12-6v-8z" fill="#F0B323"/><path d="M52 50v60M58 50v60" stroke="#8FAEDB" stroke-width="3"/><path d="M48 14c2 6 6 9 12 9s10-3 12-9" fill="none" stroke="#10264A" stroke-width="4"/></svg>`,
@@ -865,7 +905,7 @@ function lancerDiaporama(){
 }
 
 /* ---------- Routeur ---------- */
-let catPreselect = '';
+let catPreselect = '', objetPreselect = '';
 function route(){
   let h = (location.hash || '#accueil').slice(1);
   let html, actif = h, titre;
@@ -876,7 +916,7 @@ function route(){
     const a = CLUB.actus.find(x=>x.id===h.slice(5)); titre = a ? a.titre : ''; }
   else if (h.startsWith('cat-')){ html = VUES.categorie(h.slice(4)); actif='categories';
     const c = CLUB.categories.find(x=>x.id===h.slice(4)); titre = c ? c.titre : ''; }
-  else if (VUES[h] && !['categorie','actu','introuvable'].includes(h)){ html = VUES[h](); titre = (PAGES.find(p=>p.id===h)||{}).label; }
+  else if (VUES[h] && !['categorie','actu','introuvable'].includes(h)){ html = VUES[h](); titre = (PAGES.find(p=>p.id===h)||{}).label || (h==='partenaires'?'Partenaires':''); }
   else { html = VUES.introuvable(); }
   fermerLB(); clearInterval(diaporama);
   app.innerHTML = html;
@@ -900,6 +940,7 @@ function route(){
       const v=e.target.closest('.vignette'); if(v) ouvrirLB(+v.dataset.i); }; }
   if (h==='contact'){
     if (catPreselect){ $('#f-cat').value = catPreselect; catPreselect=''; }
+    if (objetPreselect){ $('#f-objet').value = objetPreselect; objetPreselect=''; }
     $('#form-contact').onsubmit = e => { e.preventDefault();
       const f = e.target; const manquant = [...f.querySelectorAll('[required]')].find(x=>!x.value.trim() || (x.type==='email' && !x.checkValidity()));
       if (manquant){ $('#form-retour').innerHTML = `<div class="message-ok" style="background:#FBEAE7;color:var(--defaite);border-color:var(--defaite)">Complétez le champ « ${esc(f.querySelector(`label[for="${manquant.id}"]`).textContent)} » pour continuer.</div>`; manquant.focus(); return; }
@@ -919,7 +960,7 @@ const RS = {
 function demarrer(){
   $('.nav').innerHTML = PAGES.map(p=>`<a href="#${p.id}" class="${p.cls||''}">${p.label}</a>`).join('');
   $('.burger').onclick = () => { const o = document.body.classList.toggle('menu-ouvert'); $('.burger').setAttribute('aria-expanded', o); };
-  document.addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if(a) catPreselect = a.dataset.cat; });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if(a) catPreselect = a.dataset.cat; const o = e.target.closest('[data-objet]'); if(o) objetPreselect = o.dataset.objet; });
   $('#lightbox').onclick = e => { if (e.target.closest('.lb-fermer') || e.target.id==='lightbox') fermerLB();
     else if (e.target.closest('.lb-prec')) ouvrirLB(LB.i-1); else if (e.target.closest('.lb-suiv')) ouvrirLB(LB.i+1); };
   document.addEventListener('keydown', e => {
@@ -933,10 +974,13 @@ function demarrer(){
     <div><a class="marque" href="#accueil"><img src="${LOGO}" alt=""><span><b>Racing Nanterre Rugby</b><small>Club de rugby</small></span></a>
       <p style="margin-top:1rem;font-size:.92rem">${esc(CLUB.slogan)}</p>
       <div class="reseaux">${Object.entries(CLUB.reseaux).filter(([k,v])=>v).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener" aria-label="${k==='facebook'?'Facebook':'Instagram'} du club">${RS[k]||''}</a>`).join('')}</div></div>
-    <nav aria-label="Le site"><h2>Le site</h2>${PAGES.filter(p=>p.id!=='contact').map(p=>`<a href="#${p.id}">${p.label}</a>`).join('')}</nav>
+    <nav aria-label="Le site"><h2>Le site</h2>${PAGES.filter(p=>p.id!=='contact').map(p=>`<a href="#${p.id}">${p.label}</a>`).join('')}<a href="#partenaires">Partenaires</a></nav>
     <nav aria-label="Catégories"><h2>Catégories</h2>${CLUB.categories.map(c=>`<a href="#cat-${c.id}">${esc(c.titre)}</a>`).join('')}</nav>
     <div><h2>Contact</h2><p style="font-size:.92rem">${esc(CLUB.adresse)}</p><a href="tel:${tel(CLUB.telephone)}" style="margin-top:.5rem">${esc(CLUB.telephone)}</a><a href="mailto:${esc(CLUB.email)}">${esc(CLUB.email)}</a><a href="${esc(CLUB.boutiqueUrl)}" target="_blank" rel="noopener" style="color:var(--or);font-weight:700;margin-top:.5rem">Boutique en ligne</a></div>`;
   $('#annee').textContent = new Date().getFullYear();
+  if (CLUB.partenaires.length) $('#bande-partenaires').innerHTML = `<div class="wrap">
+    <h2><a href="#partenaires">Nos partenaires</a></h2>
+    <div class="logos-p">${CLUB.partenaires.map(p=>`<a href="#partenaires" title="${esc(p.nom)}">${logoPartenaire(p)}</a>`).join('')}</div></div>`;
 
   window.addEventListener('hashchange', route);
   route();
