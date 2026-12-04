@@ -432,7 +432,10 @@ async function chargerContenus(){
   const fichiers = ['club','actus','categories','competitions','albums','boutique','comite'];
   const lus = await Promise.all(fichiers.map(f => fetch('content/'+f+'.json', {cache:'no-cache'})
     .then(r => { if(!r.ok) throw new Error(f); return r.json(); })));
-  const [club, actus, categories, competitions, albums, boutique, comite] = lus;
+  const [club, actusSite, categories, competitions, albums, boutique, comite] = lus;
+  // Actus publiées depuis l'espace « Rédaction » (dépôt séparé, servi sous /actus/)
+  const actusRedac = await fetch('actus/actus.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []);
+  const actus = [...(actusRedac||[]), ...(actusSite||[])];
   CLUB = { ...club, actus: actus||[], categories: categories||[], competitions: competitions||[],
            albums: albums||[], produits: boutique||[], bureau: (comite||{}).bureau||[], commissions: (comite||{}).commissions||[],
            reseaux: club.reseaux||{}, photosPages: club.photosPages||{}, photosAccueil: club.photosAccueil||[],

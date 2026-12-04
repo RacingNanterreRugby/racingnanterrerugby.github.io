@@ -271,11 +271,11 @@
     "photo": "photos/avants.jpg",
     "entrainements": [
       {
-        "jour": "Mardi",
+        "jour": "Mercredi",
         "horaire": "20h00 – 22h00"
       },
       {
-        "jour": "Jeudi",
+        "jour": "Vendredi",
         "horaire": "20h00 – 22h00"
       }
     ],
