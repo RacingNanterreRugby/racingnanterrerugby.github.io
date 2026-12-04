@@ -181,22 +181,6 @@ content:
               - { name: role, label: Rôle, type: string }
               - { name: nom, label: Prénom et nom, type: string }
 
-  # ------------------------------------------------------------------ BOUTIQUE
-  - name: boutique
-    label: Boutique (vitrine)
-    type: file
-    path: content/boutique.json
-    format: json
-    list: true
-    fields:
-      - { name: nom, label: Nom, type: string }
-      - { name: prix, label: "Prix (facultatif)", type: string }
-      - name: forme
-        label: Dessin
-        type: select
-        options:
-          values: [maillot, sweat, short, chaussettes]
-
   # ------------------------------------------------------------------ INFOS GÉNÉRALES
   - name: club
     label: Infos générales du club
