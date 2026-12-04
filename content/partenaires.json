@@ -1,13 +1,13 @@
 [
   {
     "nom": "Ville de Nanterre",
-    "logo": "",
+    "logo": "photos/partenaires/mairie-nanterre.png",
     "texte": "La Ville de Nanterre soutient le club tout au long de la saison et accompagne la pratique du rugby pour tous, de l'école de rugby aux seniors.",
     "lien": "https://www.nanterre.fr"
   },
   {
     "nom": "Département des Hauts-de-Seine",
-    "logo": "",
+    "logo": "photos/partenaires/hauts-de-seine.png",
     "texte": "Le Département des Hauts-de-Seine accompagne le développement du club et du sport amateur sur son territoire.",
     "lien": "https://www.hauts-de-seine.fr"
   },
@@ -19,7 +19,7 @@
   },
   {
     "nom": "Sport Co Passion",
-    "logo": "",
+    "logo": "photos/partenaires/sport-co-passion.png",
     "texte": "Sport Co Passion accompagne le Racing Nanterre Rugby et partage avec nous la passion des sports collectifs.",
     "lien": ""
   }
