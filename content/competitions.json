@@ -136,6 +136,12 @@
     ],
     "classement": [
       {
+        "equipe": "Racing Nanterre Rugby",
+        "pts": 23,
+        "j": 6,
+        "nous": true
+      },
+      {
         "equipe": "RC Val de Bièvre",
         "pts": 23,
         "j": 6,
@@ -146,12 +152,6 @@
         "pts": 19,
         "j": 6,
         "nous": false
-      },
-      {
-        "equipe": "Racing Nanterre Rugby",
-        "pts": 18,
-        "j": 5,
-        "nous": true
       },
       {
         "equipe": "RC Ballancourtois",
@@ -180,7 +180,7 @@
       {
         "equipe": "Provins Rugby Club",
         "pts": 6,
-        "j": 6,
+        "j": 7,
         "nous": false
       }
     ],
