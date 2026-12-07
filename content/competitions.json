@@ -184,7 +184,7 @@
         "nous": false
       }
     ],
-    "majLe": "2026-12-03",
+    "majLe": "2026-12-07",
     "classementLe": "2026-11-20"
   },
   {
@@ -279,7 +279,7 @@
         "nous": false
       }
     ],
-    "majLe": "2026-12-03",
+    "majLe": "2026-12-07",
     "classementLe": "2026-11-20"
   },
   {
@@ -321,8 +321,8 @@
         "date": "2026-12-05",
         "adv": "Rst Bagneux/antony M19",
         "dom": true,
-        "scoreNous": null,
-        "scoreEux": null,
+        "scoreNous": 30,
+        "scoreEux": 8,
         "heure": "15h00",
         "info": ""
       },
@@ -420,7 +420,7 @@
       }
     ],
     "equipe": "Houilles/nanterre",
-    "majLe": "2026-12-03",
+    "majLe": "2026-12-07",
     "classementLe": "2026-11-20"
   },
   {
@@ -486,7 +486,7 @@
       }
     ],
     "equipe": "Houilles/nanterre",
-    "majLe": "2026-12-03",
+    "majLe": "2026-12-07",
     "classementLe": "2026-11-20"
   },
   {
@@ -603,7 +603,7 @@
       }
     ],
     "equipe": "Houilles/nanterre",
-    "majLe": "2026-12-03",
+    "majLe": "2026-12-07",
     "classementLe": "2026-11-20"
   }
 ]
