@@ -51,7 +51,11 @@ async function lireCompetition(page, base) {
   await page.waitForTimeout(1500);
   const textes = await page.$$eval('a[href*="/match/"]', els => els.map(e => e.innerText));
   const vus = new Set();
-  const matchs = textes.map(lireMatch).filter(Boolean).filter(m => !/exempt/i.test(m.adv)).filter(m => {
+  const matchs = textes.map(lireMatch).filter(Boolean).filter(m => !/exempt/i.test(m.adv)).map(m => {
+    // 0 - 0 = score pas encore saisi par la FFR (un vrai 0-0 est quasi impossible au rugby)
+    if (m.scoreNous === 0 && m.scoreEux === 0) return { ...m, scoreNous: null, scoreEux: null, info: 'Score en attente' };
+    return m;
+  }).filter(m => {
     const k = m.date + m.adv; if (vus.has(k)) return false; vus.add(k); return true;
   }).sort((a, b) => a.date.localeCompare(b.date));
 
@@ -107,7 +111,7 @@ async function main() {
       if (matchs.length) {
         // On garde les infos saisies à la main (ex. « info ») pour les matchs déjà connus
         const anciens = new Map((c.matchs || []).map(m => [m.date + '|' + m.adv, m]));
-        const nouveaux = matchs.map(m => ({ ...m, info: anciens.get(m.date + '|' + m.adv)?.info || '' }));
+        const nouveaux = matchs.map(m => ({ ...m, info: anciens.get(m.date + '|' + m.adv)?.info || m.info || '' }));
         // Changement de phase (ex. brassage → qualification) : on garde les matchs de la phase précédente
         const debut = nouveaux[0].date;
         const precedents = (c.matchs || []).filter(m => m.date < debut);

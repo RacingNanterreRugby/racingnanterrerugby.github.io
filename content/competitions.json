@@ -56,10 +56,10 @@
         "date": "2026-12-06",
         "adv": "Provins Rugby Club",
         "dom": true,
-        "scoreNous": 0,
-        "scoreEux": 0,
+        "scoreNous": null,
+        "scoreEux": null,
         "heure": "15h00",
-        "info": ""
+        "info": "Score en attente"
       },
       {
         "date": "2026-12-13",
@@ -137,55 +137,55 @@
     "classement": [
       {
         "equipe": "RC Val de Bièvre",
+        "pts": 23,
+        "j": 6,
+        "nous": false
+      },
+      {
+        "equipe": "AC Bobigny 93 Rugby",
         "pts": 19,
-        "j": 5,
+        "j": 6,
         "nous": false
       },
       {
         "equipe": "Racing Nanterre Rugby",
         "pts": 18,
-        "j": 4,
+        "j": 5,
         "nous": true
       },
       {
-        "equipe": "AC Bobigny 93 Rugby",
+        "equipe": "RC Ballancourtois",
         "pts": 15,
-        "j": 5,
+        "j": 6,
         "nous": false
       },
       {
-        "equipe": "RC Ballancourtois",
+        "equipe": "RC Paris 15 - 3",
+        "pts": 13,
+        "j": 7,
+        "nous": false
+      },
+      {
+        "equipe": "Viry Chatillon Rugby Club",
         "pts": 9,
-        "j": 4,
+        "j": 6,
         "nous": false
       },
       {
         "equipe": "Rugby Club Les Mureaux",
         "pts": 8,
-        "j": 5,
-        "nous": false
-      },
-      {
-        "equipe": "RC Paris 15 - 3",
-        "pts": 8,
-        "j": 5,
-        "nous": false
-      },
-      {
-        "equipe": "Viry Chatillon Rugby Club",
-        "pts": 5,
-        "j": 5,
+        "j": 6,
         "nous": false
       },
       {
         "equipe": "Provins Rugby Club",
-        "pts": 5,
-        "j": 5,
+        "pts": 6,
+        "j": 6,
         "nous": false
       }
     ],
     "majLe": "2026-12-07",
-    "classementLe": "2026-11-20"
+    "classementLe": "2026-12-07"
   },
   {
     "id": "feminines",
