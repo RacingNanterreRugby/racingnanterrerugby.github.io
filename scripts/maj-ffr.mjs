@@ -111,7 +111,13 @@ async function main() {
       if (matchs.length) {
         // On garde les infos saisies à la main (ex. « info ») pour les matchs déjà connus
         const anciens = new Map((c.matchs || []).map(m => [m.date + '|' + m.adv, m]));
-        const nouveaux = matchs.map(m => ({ ...m, info: anciens.get(m.date + '|' + m.adv)?.info || m.info || '' }));
+        const nouveaux = matchs.map(m => {
+          const a = anciens.get(m.date + '|' + m.adv);
+          // Score saisi à la main alors que la FFR ne l'a pas encore publié : on le garde
+          if (m.scoreNous === null && a && a.scoreNous !== null && a.scoreNous !== undefined && a.scoreNous !== '')
+            return { ...m, scoreNous: a.scoreNous, scoreEux: a.scoreEux, info: a.info || '' };
+          return { ...m, info: (a && a.info) || m.info || '' };
+        });
         // Changement de phase (ex. brassage → qualification) : on garde les matchs de la phase précédente
         const debut = nouveaux[0].date;
         const precedents = (c.matchs || []).filter(m => m.date < debut);
