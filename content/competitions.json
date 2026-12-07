@@ -56,8 +56,8 @@
         "date": "2026-12-06",
         "adv": "Provins Rugby Club",
         "dom": true,
-        "scoreNous": null,
-        "scoreEux": null,
+        "scoreNous": 0,
+        "scoreEux": 0,
         "heure": "15h00",
         "info": ""
       },
