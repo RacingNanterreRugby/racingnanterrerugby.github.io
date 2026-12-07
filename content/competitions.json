@@ -191,8 +191,8 @@
     "id": "feminines",
     "categorie": "feminines",
     "nom": "Féminines",
-    "championnat": "Féminines Régionales à X – Championnat territorial (Île-de-France)",
-    "ffr": "https://monclubhouse.ffr.fr/clubs/racing-nanterre-rugby/competitions/ile-de-france-feminines-regionales-a-x-championnat-territorial/brassage-50374",
+    "championnat": "Féminines Régionales à X – Championnat territorial (Île-de-France), qualification poule Compétition",
+    "ffr": "https://monclubhouse.ffr.fr/clubs/racing-nanterre-rugby/competitions/ile-de-france-feminines-regionales-a-x-championnat-territorial/qualification-poule-competition-50567",
     "widget": "",
     "matchs": [
       {
@@ -239,48 +239,120 @@
         "scoreEux": 14,
         "heure": "15h00",
         "info": ""
+      },
+      {
+        "date": "2026-12-06",
+        "adv": "Rst Etampes/arpajon F+18",
+        "dom": false,
+        "scoreNous": 25,
+        "scoreEux": 0,
+        "heure": "15h00",
+        "info": ""
+      },
+      {
+        "date": "2026-12-13",
+        "adv": "Rst Drancy/bobigny/aulnay F+18",
+        "dom": true,
+        "scoreNous": null,
+        "scoreEux": null,
+        "heure": "15h00",
+        "info": ""
+      },
+      {
+        "date": "2027-01-10",
+        "adv": "Rugby Club Du Pays de Nemours",
+        "dom": false,
+        "scoreNous": null,
+        "scoreEux": null,
+        "heure": "15h00",
+        "info": ""
+      },
+      {
+        "date": "2027-01-31",
+        "adv": "Rugby Olympique de Pantin",
+        "dom": true,
+        "scoreNous": null,
+        "scoreEux": null,
+        "heure": "15h00",
+        "info": ""
+      },
+      {
+        "date": "2027-02-28",
+        "adv": "Rst Etampes/arpajon F+18",
+        "dom": true,
+        "scoreNous": null,
+        "scoreEux": null,
+        "heure": "15h00",
+        "info": ""
+      },
+      {
+        "date": "2027-03-07",
+        "adv": "Rst Drancy/bobigny/aulnay F+18",
+        "dom": false,
+        "scoreNous": null,
+        "scoreEux": null,
+        "heure": "15h00",
+        "info": ""
+      },
+      {
+        "date": "2027-03-21",
+        "adv": "Rugby Club Du Pays de Nemours",
+        "dom": true,
+        "scoreNous": null,
+        "scoreEux": null,
+        "heure": "15h00",
+        "info": ""
+      },
+      {
+        "date": "2027-05-02",
+        "adv": "Rugby Olympique de Pantin",
+        "dom": false,
+        "scoreNous": null,
+        "scoreEux": null,
+        "heure": "15h00",
+        "info": ""
       }
     ],
     "classement": [
       {
-        "equipe": "Rst Etampes/Arpajon F+18",
+        "equipe": "Racing Nanterre Rugby",
+        "pts": 21,
+        "j": 5,
+        "nous": true
+      },
+      {
+        "equipe": "Rugby Club Du Pays de Nemours",
+        "pts": 20,
+        "j": 5,
+        "nous": false
+      },
+      {
+        "equipe": "Rst Etampes/arpajon F+18",
         "pts": 19,
         "j": 5,
         "nous": false
       },
       {
-        "equipe": "Racing Nanterre Rugby",
-        "pts": 16,
-        "j": 4,
-        "nous": true
-      },
-      {
-        "equipe": "RC du Pays de Nemours",
-        "pts": 15,
-        "j": 4,
-        "nous": false
-      },
-      {
-        "equipe": "Rst Pontault/Lagny/GTO F+18",
+        "equipe": "Rst Pontault/lagny/gto F+18",
         "pts": 9,
-        "j": 4,
+        "j": 5,
         "nous": false
       },
       {
-        "equipe": "Rst Montigny/Versailles F+18",
+        "equipe": "Rst Montigny/versailles F+18",
         "pts": 4,
-        "j": 4,
+        "j": 5,
         "nous": false
       },
       {
-        "equipe": "Rst Melun/Rugby Sud 77 F+18",
+        "equipe": "Rst Melun/ruguby Sud 77 F+18",
         "pts": -10,
         "j": 5,
         "nous": false
       }
     ],
     "majLe": "2026-12-07",
-    "classementLe": "2026-11-20"
+    "classementLe": "2026-11-22"
   },
   {
     "id": "juniors",

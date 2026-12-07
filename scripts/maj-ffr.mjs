@@ -51,7 +51,7 @@ async function lireCompetition(page, base) {
   await page.waitForTimeout(1500);
   const textes = await page.$$eval('a[href*="/match/"]', els => els.map(e => e.innerText));
   const vus = new Set();
-  const matchs = textes.map(lireMatch).filter(Boolean).filter(m => {
+  const matchs = textes.map(lireMatch).filter(Boolean).filter(m => !/exempt/i.test(m.adv)).filter(m => {
     const k = m.date + m.adv; if (vus.has(k)) return false; vus.add(k); return true;
   }).sort((a, b) => a.date.localeCompare(b.date));
 
@@ -107,7 +107,11 @@ async function main() {
       if (matchs.length) {
         // On garde les infos saisies à la main (ex. « info ») pour les matchs déjà connus
         const anciens = new Map((c.matchs || []).map(m => [m.date + '|' + m.adv, m]));
-        c.matchs = matchs.map(m => ({ ...m, info: anciens.get(m.date + '|' + m.adv)?.info || '' }));
+        const nouveaux = matchs.map(m => ({ ...m, info: anciens.get(m.date + '|' + m.adv)?.info || '' }));
+        // Changement de phase (ex. brassage → qualification) : on garde les matchs de la phase précédente
+        const debut = nouveaux[0].date;
+        const precedents = (c.matchs || []).filter(m => m.date < debut);
+        c.matchs = [...precedents, ...nouveaux];
         modifiees++;
         c.majLe = new Date().toISOString().slice(0, 10);
       }
