@@ -369,7 +369,7 @@
     "titre": "Féminines",
     "age": "Dès 18 ans",
     "description": "L'équipe des filles du Racing évolue en Féminines Régionales à X – Championnat territorial Île-de-France. Débutantes bienvenues !",
-    "photo": "",
+    "photo": "photos/fem-passe.jpg",
     "entrainements": [
       {
         "jour": "Mercredi",
@@ -390,7 +390,20 @@
         "photo": ""
       }
     ],
-    "photos": []
+    "photos": [
+      {
+        "src": "photos/fem-passe.jpg",
+        "leg": "Les féminines en mouvement"
+      },
+      {
+        "src": "photos/fem-joie.jpg",
+        "leg": "La joie après un essai"
+      },
+      {
+        "src": "photos/fem-joueuse.jpg",
+        "leg": "Une joueuse des féminines"
+      }
+    ]
   },
   {
     "id": "loisir",
