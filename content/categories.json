@@ -10,7 +10,8 @@
     "entrainements": [
       {
         "jour": "Samedi",
-        "horaire": "10h00 – 11h30"
+        "horaire": "10h00 – 11h00",
+        "lieu": ""
       }
     ],
     "lieu": "Stade Vincent Pascusi",
@@ -18,13 +19,23 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
+        "nom": "Armance Ker",
+        "role": "Entraîneur",
         "photo": ""
       },
       {
-        "nom": "À compléter",
-        "role": "Éducateur",
+        "nom": "Ewan Nejjari",
+        "role": "Entraîneur",
+        "photo": ""
+      },
+      {
+        "nom": "Lorenzo Amato",
+        "role": "Entraîneur",
+        "photo": ""
+      },
+      {
+        "nom": "Pauline Laverre",
+        "role": "Entraîneur",
         "photo": ""
       }
     ],
@@ -41,11 +52,8 @@
     "entrainements": [
       {
         "jour": "Mercredi",
-        "horaire": "14h00 – 15h30"
-      },
-      {
-        "jour": "Samedi",
-        "horaire": "10h00 – 11h30"
+        "horaire": "17h00 – 18h30",
+        "lieu": ""
       }
     ],
     "lieu": "Stade Vincent Pascusi",
@@ -53,13 +61,23 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
+        "nom": "Tess Moreau Loquet",
+        "role": "Entraîneur",
         "photo": ""
       },
       {
-        "nom": "À compléter",
-        "role": "Éducateur",
+        "nom": "Adrien Santarelli",
+        "role": "Entraîneur",
+        "photo": ""
+      },
+      {
+        "nom": "Adam El Mahri",
+        "role": "Entraîneur",
+        "photo": ""
+      },
+      {
+        "nom": "Jalil Bensoltane",
+        "role": "Entraîneur",
         "photo": ""
       }
     ],
@@ -76,11 +94,8 @@
     "entrainements": [
       {
         "jour": "Mercredi",
-        "horaire": "14h00 – 15h30"
-      },
-      {
-        "jour": "Samedi",
-        "horaire": "10h00 – 12h00"
+        "horaire": "17h00 – 18h30",
+        "lieu": ""
       }
     ],
     "lieu": "Stade Vincent Pascusi",
@@ -88,13 +103,13 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
+        "nom": "Alban Dumont",
+        "role": "Entraîneur",
         "photo": ""
       },
       {
-        "nom": "À compléter",
-        "role": "Éducateur",
+        "nom": "Ruben Mogeda Ramirez",
+        "role": "Entraîneur",
         "photo": ""
       }
     ],
@@ -111,11 +126,8 @@
     "entrainements": [
       {
         "jour": "Mercredi",
-        "horaire": "15h30 – 17h00"
-      },
-      {
-        "jour": "Samedi",
-        "horaire": "10h00 – 12h00"
+        "horaire": "17h00 – 18h30",
+        "lieu": ""
       }
     ],
     "lieu": "Stade Vincent Pascusi",
@@ -123,13 +135,13 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
+        "nom": "Alexandre Chevallier",
+        "role": "Entraîneur",
         "photo": ""
       },
       {
-        "nom": "À compléter",
-        "role": "Éducateur",
+        "nom": "Medi Lachamp",
+        "role": "Entraîneur",
         "photo": ""
       }
     ],
@@ -145,12 +157,14 @@
     "photo": "",
     "entrainements": [
       {
-        "jour": "Mercredi",
-        "horaire": "17h00 – 18h30"
+        "jour": "Lundi",
+        "horaire": "18h30 – 19h30",
+        "lieu": ""
       },
       {
-        "jour": "Vendredi",
-        "horaire": "18h00 – 19h30"
+        "jour": "Mercredi",
+        "horaire": "18h00 – 19h30",
+        "lieu": ""
       }
     ],
     "lieu": "Stade Vincent Pascusi",
@@ -158,13 +172,18 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
+        "nom": "Olivier Caujolle",
+        "role": "Entraîneur",
         "photo": ""
       },
       {
-        "nom": "À compléter",
-        "role": "Éducateur",
+        "nom": "Gérald Sein",
+        "role": "Entraîneur",
+        "photo": ""
+      },
+      {
+        "nom": "Vincent Guittet",
+        "role": "Entraîneur",
         "photo": ""
       }
     ],
@@ -177,15 +196,17 @@
     "titre": "Cadets",
     "age": "Nés en 2011-2012",
     "description": "Rugby à XV, préparation physique et championnats Régional 1 et Régional 2 U16 en Île-de-France.",
-    "photo": "",
+    "photo": "photos/cadets-cri.jpg",
     "entrainements": [
       {
         "jour": "Mercredi",
-        "horaire": "18h30 – 20h00"
+        "horaire": "18h30 – 20h00",
+        "lieu": "Houilles"
       },
       {
         "jour": "Vendredi",
-        "horaire": "18h30 – 20h00"
+        "horaire": "18h30 – 20h00",
+        "lieu": ""
       }
     ],
     "lieu": "Stade Vincent Pascusi",
@@ -193,17 +214,25 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
-        "photo": ""
-      },
-      {
-        "nom": "À compléter",
+        "nom": "Miguel Jara",
         "role": "Entraîneur",
         "photo": ""
       }
     ],
-    "photos": []
+    "photos": [
+      {
+        "src": "photos/cadets-cri.jpg",
+        "leg": "Le cri d'avant-match des cadets"
+      },
+      {
+        "src": "photos/cadets-course.jpg",
+        "leg": "Les cadets à l'attaque"
+      },
+      {
+        "src": "photos/cadets-impact.jpg",
+        "leg": "Un cadet au contact"
+      }
+    ]
   },
   {
     "id": "m19",
@@ -215,12 +244,14 @@
     "photo": "photos/juniors-passe.jpg",
     "entrainements": [
       {
-        "jour": "Mardi",
-        "horaire": "19h30 – 21h00"
+        "jour": "Mercredi",
+        "horaire": "18h30 – 20h00",
+        "lieu": ""
       },
       {
-        "jour": "Jeudi",
-        "horaire": "19h30 – 21h00"
+        "jour": "Vendredi",
+        "horaire": "18h30 – 20h00",
+        "lieu": "Houilles"
       }
     ],
     "lieu": "Stade Vincent Pascusi",
@@ -228,12 +259,7 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
-        "photo": ""
-      },
-      {
-        "nom": "À compléter",
+        "nom": "Joël Nanette",
         "role": "Entraîneur",
         "photo": ""
       }
@@ -284,17 +310,17 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
-        "photo": ""
-      },
-      {
-        "nom": "À compléter",
+        "nom": "Sylvain Duvert",
         "role": "Entraîneur",
         "photo": ""
       },
       {
-        "nom": "À compléter",
+        "nom": "Alexandre Merelle",
+        "role": "Entraîneur",
+        "photo": ""
+      },
+      {
+        "nom": "Gérald Merelle",
         "role": "Entraîneur",
         "photo": ""
       }
@@ -324,12 +350,7 @@
     "tel": "",
     "staff": [
       {
-        "nom": "À compléter",
-        "role": "Responsable de catégorie",
-        "photo": ""
-      },
-      {
-        "nom": "À compléter",
+        "nom": "Olivier Caujolle",
         "role": "Entraîneur",
         "photo": ""
       }

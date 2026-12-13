@@ -109,6 +109,7 @@ content:
             options:
               values: [Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche]
           - { name: horaire, label: "Horaire (ex. 14h00 – 15h30)", type: string }
+          - { name: lieu, label: "Lieu, seulement s'il est différent du stade habituel (ex. Houilles)", type: string }
       - { name: lieu, label: "Stade (nom exact d'un stade de la liste « Infos générales › Stades »)", type: string }
       - name: staff
         label: "Encadrement (le premier = responsable)"
