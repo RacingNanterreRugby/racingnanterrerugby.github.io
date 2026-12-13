@@ -61,7 +61,7 @@
     "titre": "Moins de 8 ans",
     "age": "Nés en 2019-2020",
     "description": "Premiers plaquages en sécurité, jeu de passes et premiers plateaux.",
-    "photo": "",
+    "photo": "photos/u8-equipe.jpg",
     "entrainements": [
       {
         "jour": "Mercredi",
@@ -94,7 +94,16 @@
         "photo": ""
       }
     ],
-    "photos": []
+    "photos": [
+      {
+        "src": "photos/u8-equipe.jpg",
+        "leg": "Les moins de 8 ans"
+      },
+      {
+        "src": "photos/u8-equipe-educateurs.jpg",
+        "leg": "Les moins de 8 ans et leurs éducateurs"
+      }
+    ]
   },
   {
     "id": "m10",
@@ -167,7 +176,7 @@
     "titre": "Moins de 14 ans",
     "age": "Nés en 2013-2014",
     "description": "Passage au rugby à XV progressif, championnat territorial.",
-    "photo": "",
+    "photo": "photos/u14-course.jpg",
     "entrainements": [
       {
         "jour": "Lundi",
@@ -200,7 +209,20 @@
         "photo": ""
       }
     ],
-    "photos": []
+    "photos": [
+      {
+        "src": "photos/u14-course.jpg",
+        "leg": "Les moins de 14 ans à l'attaque"
+      },
+      {
+        "src": "photos/u14-passe.jpg",
+        "leg": "Passe en mouvement"
+      },
+      {
+        "src": "photos/u14-melee.jpg",
+        "leg": "Mêlée des moins de 14 ans"
+      }
+    ]
   },
   {
     "id": "m16",
