@@ -6,7 +6,7 @@
     "titre": "Moins de 6 ans",
     "age": "De 3 à 5 ans",
     "description": "Baby rugby : éveil au ballon, à la course et au jeu collectif, par le plaisir, dès 3 ans.",
-    "photo": "",
+    "photo": "photos/u6-cercle.jpg",
     "entrainements": [
       {
         "jour": "Samedi",
@@ -39,7 +39,20 @@
         "photo": ""
       }
     ],
-    "photos": []
+    "photos": [
+      {
+        "src": "photos/u6-cercle.jpg",
+        "leg": "Le cercle des moins de 6 ans"
+      },
+      {
+        "src": "photos/u6-cerceaux.jpg",
+        "leg": "Parcours de motricité"
+      },
+      {
+        "src": "photos/u6-boudin.jpg",
+        "leg": "Premier plaquage sur le boudin"
+      }
+    ]
   },
   {
     "id": "m8",
