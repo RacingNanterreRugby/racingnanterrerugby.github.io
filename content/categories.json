@@ -408,11 +408,11 @@
   {
     "id": "loisir",
     "groupe": "Adultes",
-    "nom": "LOI",
-    "titre": "Rugby loisir",
+    "nom": "R5",
+    "titre": "Rugby à 5",
     "age": "Adultes, tous niveaux",
-    "description": "Rugby sans contact, sport santé, ouvert à tous les âges. Idéal pour (re)découvrir le rugby en douceur.",
-    "photo": "",
+    "description": "Rugby à 5 sans plaquage, mixte, sport santé ouvert à tous les âges. Idéal pour (re)découvrir le rugby en douceur.",
+    "photo": "photos/r5-equipe.jpg",
     "entrainements": [
       {
         "jour": "Dimanche",
@@ -434,7 +434,20 @@
         "photo": ""
       }
     ],
-    "photos": []
+    "photos": [
+      {
+        "src": "photos/r5-equipe.jpg",
+        "leg": "Le groupe du rugby à 5"
+      },
+      {
+        "src": "photos/r5-course.jpg",
+        "leg": "Rugby à 5 : sans plaquage, mais ça court !"
+      },
+      {
+        "src": "photos/r5-photo-groupe.jpg",
+        "leg": "Après le match"
+      }
+    ]
   },
   {
     "id": "adapte",

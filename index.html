@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Racing Nanterre Rugby</title>
-<meta name="description" content="Racing Nanterre Rugby, club de rugby à Nanterre : école de rugby dès 3 ans, jeunes, seniors, féminines, rugby loisir et rugby adapté. Calendriers, résultats et contacts.">
+<meta name="description" content="Racing Nanterre Rugby, club de rugby à Nanterre : école de rugby dès 3 ans, jeunes, seniors, féminines, rugby à 5 et rugby adapté. Calendriers, résultats et contacts.">
 <meta name="theme-color" content="#10264A">
 <link rel="icon" href="photos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -572,7 +572,7 @@ accueil(){
     ${photos.map((p,i)=>`<div class="photo-fond ${i===0?'on':''}" style="background-image:url('${esc(p)}')"></div>`).join('')}
     <div class="wrap texte">
       <h1>${esc(CLUB.slogan || 'Le rugby à Nanterre')}</h1>
-      <p class="chapo">École de rugby labellisée ${CLUB.etoilesEDR||2} étoiles FFR, jeunes, seniors, féminines, rugby loisir et rugby adapté. Une place pour chacun, quel que soit son niveau.</p>
+      <p class="chapo">École de rugby labellisée ${CLUB.etoilesEDR||2} étoiles FFR, jeunes, seniors, féminines, rugby à 5 et rugby adapté. Une place pour chacun, quel que soit son niveau.</p>
       <div>
         <div class="actions"><a class="btn btn-or" href="#contact">Venir faire un essai</a><a class="btn btn-contour" href="#competitions">Voir les matchs</a></div>
         ${photos.length>1 ? `<div class="photos-nav">${photos.map((p,i)=>`<button class="${i===0?'on':''}" data-d="${i}" aria-label="Afficher la photo ${i+1}"></button>`).join('')}</div>` : ''}
@@ -596,7 +596,7 @@ accueil(){
   </div></div>
 
   <section class="section"><div class="wrap">
-    <div class="tete"><div><h2>Une place pour chaque âge</h2><p>Du baby rugby dès 3 ans aux seniors, avec les féminines, le rugby loisir et le rugby adapté.</p></div><a class="lien" href="#categories">Toutes les catégories</a></div>
+    <div class="tete"><div><h2>Une place pour chaque âge</h2><p>Du baby rugby dès 3 ans aux seniors, avec les féminines, le rugby à 5 et le rugby adapté.</p></div><a class="lien" href="#categories">Toutes les catégories</a></div>
     <div class="familles">${familles.map((g,i)=>`<div class="famille f${i%4}"><h3>${esc(g)}</h3>
       ${CLUB.categories.filter(c=>c.groupe===g).map(c=>`<a class="palier" href="#cat-${c.id}"><span class="pastille">${esc(c.nom)}</span><span><span class="nom">${esc(c.titre)}</span><span class="age">${esc(c.age)}</span></span></a>`).join('')}
     </div>`).join('')}</div>
@@ -638,7 +638,7 @@ accueil(){
 
 categories(){
   const groupes = [...new Set(CLUB.categories.map(c=>c.groupe))];
-  return bandeau('Nos catégories', "Du baby rugby dès 3 ans aux seniors, en passant par les féminines, le rugby loisir et le rugby adapté.", filAccueil('Catégories'), CLUB.photosPages.categories) +
+  return bandeau('Nos catégories', "Du baby rugby dès 3 ans aux seniors, en passant par les féminines, le rugby à 5 et le rugby adapté.", filAccueil('Catégories'), CLUB.photosPages.categories) +
   `<section class="section"><div class="wrap">
     ${groupes.map(g=>`<div class="groupe"><h2>${esc(g)}</h2><div class="grille-cat">
       ${CLUB.categories.filter(c=>c.groupe===g).map(c=>`<a class="cat" href="#cat-${c.id}">
