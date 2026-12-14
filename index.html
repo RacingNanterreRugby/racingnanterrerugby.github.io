@@ -107,6 +107,14 @@ main{min-height:70vh}
 .heros .photos-nav button{width:28px;height:28px;border:0;background:transparent;padding:12px 0;display:grid;place-items:center}
 .heros .photos-nav button::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
 .heros .photos-nav button.on::before{background:var(--or)}
+.heros .photos-nav{flex-wrap:wrap;gap:.25rem}
+.heros .photos-nav button{width:22px}
+.heros .photos-nav button::before{width:22px}
+.legende-diapo{position:relative;min-height:1.6rem;margin-top:.5rem}
+.legende-diapo > *{position:absolute;left:0;top:0;opacity:0;pointer-events:none;transition:opacity .6s;font-weight:700;color:#fff;text-decoration:none;white-space:nowrap}
+.legende-diapo > .on{opacity:1;pointer-events:auto}
+.legende-diapo a span{color:var(--ciel);font-weight:600}
+.legende-diapo a:hover{text-decoration:underline}
 
 .tableau{background:#0A1C3A;border-top:4px solid var(--or)}
 .tableau .wrap{display:grid;grid-template-columns:auto 1fr;gap:0 2rem;align-items:stretch}
@@ -566,16 +574,19 @@ accueil(){
   const derniers = tousMatchs().filter(joue).sort((a,b)=>d(b.date)-d(a.date)).slice(0,5);
   const familles = [...new Set(CLUB.categories.map(c=>c.groupe))];
   const actus = actusTriees();
-  const photos = CLUB.photosAccueil || [];
+  // Diaporama : une photo par catégorie (ordre des âges), puis les photos de l'accueil
+  const parCat = CLUB.categories.filter(c=>c.photo).map(c=>({src:c.photo, cat:c}));
+  const photos = [...parCat, ...(CLUB.photosAccueil||[]).filter(src=>!parCat.some(x=>x.src===src)).map(src=>({src}))];
   return `
   <section class="heros" aria-label="Présentation">
-    ${photos.map((p,i)=>`<div class="photo-fond ${i===0?'on':''}" style="background-image:url('${esc(p)}')"></div>`).join('')}
+    ${photos.map((p,i)=>`<div class="photo-fond ${i===0?'on':''}" ${i<2?`style="background-image:url('${esc(p.src)}')"`:`data-bg="${esc(p.src)}"`}></div>`).join('')}
     <div class="wrap texte">
       <h1>${esc(CLUB.slogan || 'Le rugby à Nanterre')}</h1>
       <p class="chapo">École de rugby labellisée ${CLUB.etoilesEDR||2} étoiles FFR, jeunes, seniors, féminines, rugby à 5 et rugby adapté. Une place pour chacun, quel que soit son niveau.</p>
       <div>
         <div class="actions"><a class="btn btn-or" href="#contact">Venir faire un essai</a><a class="btn btn-contour" href="#competitions">Voir les matchs</a></div>
-        ${photos.length>1 ? `<div class="photos-nav">${photos.map((p,i)=>`<button class="${i===0?'on':''}" data-d="${i}" aria-label="Afficher la photo ${i+1}"></button>`).join('')}</div>` : ''}
+        ${photos.length>1 ? `<div class="photos-nav">${photos.map((p,i)=>`<button class="${i===0?'on':''}" data-d="${i}" aria-label="Afficher la photo ${i+1}${p.cat?` : ${esc(p.cat.titre)}`:''}"></button>`).join('')}</div>` : ''}
+        <div class="legende-diapo" aria-live="off">${photos.map((p,i)=>p.cat?`<a href="#cat-${p.cat.id}" class="${i===0?'on':''}" data-l="${i}">${esc(p.cat.titre)} <span>(${esc(p.cat.nom)})</span></a>`:`<span data-l="${i}"></span>`).join('')}</div>
       </div>
     </div>
     ${prochains.length ? `<div class="tableau"><div class="wrap">
@@ -898,9 +909,11 @@ function lancerDiaporama(){
   if (fonds.length < 2) return;
   let n = 0;
   const montrer = k => { n = (k + fonds.length) % fonds.length;
-    fonds.forEach((x,i)=>x.classList.toggle('on', i===n)); puces.forEach((x,i)=>x.classList.toggle('on', i===n)); };
+    [n,(n+1)%fonds.length].forEach(k=>{ const f=fonds[k]; if(f.dataset.bg){ f.style.backgroundImage=`url('${f.dataset.bg}')`; delete f.dataset.bg; } });
+    fonds.forEach((x,i)=>x.classList.toggle('on', i===n)); puces.forEach((x,i)=>x.classList.toggle('on', i===n));
+    document.querySelectorAll('.legende-diapo > *').forEach((x,i)=>x.classList.toggle('on', i===n)); };
   const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const relancer = () => { clearInterval(diaporama); if (!reduit) diaporama = setInterval(()=>montrer(n+1), 7000); };
+  const relancer = () => { clearInterval(diaporama); if (!reduit) diaporama = setInterval(()=>montrer(n+1), 5000); };
   $('.photos-nav').onclick = e => { const b = e.target.closest('button'); if(b){ montrer(+b.dataset.d); relancer(); } };
   relancer();
 }
