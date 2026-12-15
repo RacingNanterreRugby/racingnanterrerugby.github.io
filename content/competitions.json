@@ -65,8 +65,8 @@
         "date": "2026-12-13",
         "adv": "RC Val de Bievre",
         "dom": false,
-        "scoreNous": null,
-        "scoreEux": null,
+        "scoreNous": 21,
+        "scoreEux": 31,
         "heure": "15h00",
         "info": ""
       },
@@ -184,7 +184,7 @@
         "nous": false
       }
     ],
-    "majLe": "2026-12-10",
+    "majLe": "2026-12-15",
     "classementLe": "2026-12-07"
   },
   {
@@ -253,8 +253,8 @@
         "date": "2026-12-13",
         "adv": "Rst Drancy/bobigny/aulnay F+18",
         "dom": true,
-        "scoreNous": null,
-        "scoreEux": null,
+        "scoreNous": 34,
+        "scoreEux": 68,
         "heure": "15h00",
         "info": ""
       },
@@ -351,7 +351,7 @@
         "nous": false
       }
     ],
-    "majLe": "2026-12-10",
+    "majLe": "2026-12-15",
     "classementLe": "2026-11-22"
   },
   {
@@ -402,8 +402,8 @@
         "date": "2026-12-12",
         "adv": "Rueil AC",
         "dom": true,
-        "scoreNous": null,
-        "scoreEux": null,
+        "scoreNous": 38,
+        "scoreEux": 29,
         "heure": "15h00",
         "info": ""
       },
@@ -492,7 +492,7 @@
       }
     ],
     "equipe": "Houilles/nanterre",
-    "majLe": "2026-12-10",
+    "majLe": "2026-12-15",
     "classementLe": "2026-11-20"
   },
   {
@@ -558,7 +558,7 @@
       }
     ],
     "equipe": "Houilles/nanterre",
-    "majLe": "2026-12-10",
+    "majLe": "2026-12-15",
     "classementLe": "2026-11-20"
   },
   {
@@ -603,7 +603,7 @@
         "scoreNous": null,
         "scoreEux": null,
         "heure": "10h00",
-        "info": ""
+        "info": "Score en attente"
       },
       {
         "date": "2027-01-17",
@@ -675,7 +675,7 @@
       }
     ],
     "equipe": "Houilles/nanterre",
-    "majLe": "2026-12-10",
+    "majLe": "2026-12-15",
     "classementLe": "2026-11-20"
   }
 ]
